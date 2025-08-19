@@ -8,47 +8,30 @@ namespace FoodOrderingAPI.Services
         public List<FoodItem> GetMenu()
         {
             return DataStore.FoodItems;
-
         }
-        //add
-        public void AddMenu(FoodItem item)
+        // Add new item
+        public void AddFoodItem(FoodItem item)
         {
-            item.Id= DataStore.FoodItems.Max(f=>f.Id)+1;
+            item.Id = DataStore.FoodItems.Any()
+                ? DataStore.FoodItems.Max(f => f.Id) + 1
+                : 1;                                 // agar empty ho to 1 se start karta hai
             DataStore.FoodItems.Add(item);
         }
-        //update 
-        public bool UpdateMenu(int Id, FoodItem updatedItem)
+        public bool UpdateFoodItem(int id, FoodItem updatedItem)
         {
-            var existing = DataStore.FoodItems.First(f => f.Id == Id);
-            if (existing != null)
-                return false;
-            existing .Name= updatedItem.Name;   
-            existing .Price = updatedItem.Price;
-            return true;    
-
-        }
-        public bool DeleteMenu(int Id)
-        {
-            var item = DataStore.FoodItems.First(f => f.Id == Id);
-            if (item != null) return false;
-
-            DataStore.FoodItems.Remove(item);
+            var existing = DataStore.FoodItems.FirstOrDefault(f => f.Id == id);
+            if (existing == null) return false;
+            existing.Name = updatedItem.Name;
+            existing.Price = updatedItem.Price;
             return true;
         }
-
-        internal void AddFoodItem(FoodItem item)
+        // Delete item
+        public bool DeleteFoodItem(int id)
         {
-            throw new NotImplementedException();
-        }
-
-        internal bool UpdateFoodItem(int id, FoodItem item)
-        {
-            throw new NotImplementedException();
-        }
-
-        internal bool DeleteFoodItem(int id)
-        {
-            throw new NotImplementedException();
+            var item = DataStore.FoodItems.FirstOrDefault(f => f.Id == id);
+            if (item == null) return false;
+            DataStore.FoodItems.Remove(item);
+            return true;
         }
     }
 }
